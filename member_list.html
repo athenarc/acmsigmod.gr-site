@@ -10,10 +10,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
+
     <link rel="stylesheet" type="text/css" href="assets/css/style.css" />
 
     <style>
+        :root {
+            --navy: #003366;
+            --navy-deep: #002147;
+            --accent: #00a3ff;
+            --ink: #1f2937;
+            --muted: #6b7280;
+            --line: #e5e9f0;
+            --wash: #f5f8fc;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             color: #333;
@@ -28,26 +38,16 @@
             background: white !important;
             font-size: 1.2rem;
         }
-
         .navbar-nav .nav-link {
             font-weight: 600;
             transition: color 0.3s ease;
             margin: 0 0.5rem;
         }
-
         .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
             color: #00a3ff !important;
         }
 
-        /* Content Styling */
-        .middle-section {
-            padding: 60px 0;
-        }
-
-        .logo-main {
-            max-width: 250px;
-            margin-bottom: 2rem;
-        }
+        .middle-section { padding: 60px 0 40px; }
 
         .sub-title {
             font-size: 1.1rem;
@@ -55,55 +55,162 @@
             margin-bottom: 1.5rem;
         }
 
-        .text-check {
+        /* ---------- Member directory ---------- */
+        .directory {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .toolbar {
             display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 1rem;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 280px;
+        }
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            pointer-events: none;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 11px 14px 11px 40px;
+            font: inherit;
+            font-size: 1rem;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink);
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,163,255,.18);
+        }
+
+        .count {
+            font-size: .95rem;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .count strong { color: var(--navy); font-weight: 700; }
+
+        .table-card {
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 33, 71, 0.10);
+        }
+
+        .list-head, .member {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+            align-items: center;
+            column-gap: 14px;
+        }
+
+        .list-head {
+            padding: 10px 18px;
+            background: var(--navy);
+            color: #fff;
+            border-radius: 12px 12px 0 0;
+            font-weight: 600;
+            font-size: .92rem;
+        }
+        .list-head button {
+            all: unset;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .list-head button:hover { color: #9fd8ff; }
+        .list-head button:focus-visible { outline: 2px solid #9fd8ff; outline-offset: 3px; border-radius: 4px; }
+        .list-head .arrow { font-size: .75rem; opacity: .35; }
+        .list-head button.sorted .arrow { opacity: 1; color: #9fd8ff; }
+
+        .list-body {
+            border: 1px solid var(--line);
+            border-top: 0;
+            border-radius: 0 0 12px 12px;
+            overflow: hidden;
+            min-height: 120px;
+        }
+
+        .member {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--line);
+            transition: background .15s;
+        }
+        .member:last-child { border-bottom: 0; }
+        .member:hover { background: var(--wash); }
+
+        .member .name {
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+        .member .name span {
             font-weight: 400;
+            color: var(--ink);
+        }
+        .member .affil {
+            color: #374151;
+            font-size: .95rem;
+            line-height: 1.4;
         }
 
-        .text-check i {
-            color: #003366;
-            font-size: 1.2rem;
+        mark {
+            background: #cdeaff;
+            color: inherit;
+            padding: 0 1px;
+            border-radius: 2px;
         }
 
-        /* Footer */
+        .state-msg {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+        .state-msg a { color: var(--accent); }
+
+        .skeleton {
+            height: 14px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #eef2f7 25%, #f8fafc 50%, #eef2f7 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.3s infinite linear;
+        }
+        @keyframes shimmer { to { background-position: -200% 0; } }
+        @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+        @media (max-width: 640px) {
+            .list-head { display: none; }
+            .list-body { border-top: 1px solid var(--line); border-radius: 12px; }
+            .member {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 2px;
+            }
+            .member .affil { font-size: .9rem; color: var(--muted); }
+        }
+
+        /* Partners & footer */
         footer {
             background: #002147;
             color: white;
             padding: 40px 0;
             margin-top: 60px;
         }
-
-        footer a {
-            color: #00a3ff;
-            text-decoration: none;
-        }
-
-        /* Preloader Fix */
-        .preloader {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: #fff;
-            display: flex; justify-content: center; align-items: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease;
-        }
-
-        /* Responsive Iframe Container Styling */
-        .iframe-container {
-            width: 100%;
-            max-width: 520px;
-            border: 1px solid #e9ecef;
-            background: #fff;
-        }
-
-        @media (max-width: 768px) {
-            .iframe-container {
-                max-width: 100%;
-            }
-        }
+        footer a { color: #00a3ff; text-decoration: none; }
     </style>
 </head>
 
@@ -131,7 +238,7 @@
                         <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Membership</a>
                         <ul class="dropdown-menu border-0 shadow">
                             <li><a class="dropdown-item" href="founding_members.html">Founding Members</a></li>
-                            <li><a class="dropdown-item" href="#">Member List</a></li>                            
+                            <li><a class="dropdown-item" href="#">Member List</a></li>
                             <li><a class="dropdown-item" href="join.html">How to join</a></li>
                         </ul>
                     </li>
@@ -148,7 +255,7 @@
                             <li><a class="dropdown-item" href="doctoral_dissertation_award.html">Hellenic ACM SIGMOD Doctoral Dissertation Award</a></li>
                             <li><a class="dropdown-item" href="call_for_nominations_doctoral_dissertation_award.html">Doctoral Dissertation Award : Call for nominations 2026</a></li>
                         </ul>
-                    </li>                   
+                    </li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                 </ul>
             </div>
@@ -158,29 +265,39 @@
     <header class="page-header text-center">
         <div class="container">
             <h1 class="hero-title">Member List</h1>
-            <!-- <p class="text-muted">Learn more about our mission and activities.</p> -->
         </div>
     </header>
 
     <section class="middle-section">
         <div class="row sub-title text-center mb-4">
             <div class="col">
-                To register for the Hellenic ACM SIGMOD Chapter, or update your registration with new information, please fill in the 
+                To register for the Hellenic ACM SIGMOD Chapter, or update your registration with new information, please fill in the
                 <a href="https://forms.gle/24GaTHEhNtpzx9jL6" target="_blank" class="mail">
                     <u>form</u>.
                 </a>
             </div>
         </div>
-        <div class="container" style=" justify-content: center; align-items: center; margin: auto;" >
-            <!-- Card wrapper for clean design -->
-            <div class="card border-0 shadow rounded-4 overflow-hidden mx-auto iframe-container">
-                <iframe 
-                    src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQIfC5KEWlu2Ja7wCdk4bNSK0sxsHJAxxe6xy-t3tblmuPHqsB5JfalRPXJ3vKLrJKjIV4PN325eq4v/pubhtml?gid=912869231&amp;single=true&amp;widget=false&amp;headers=false&amp;chrome=false" 
-                    width="100%" 
-                    height="650" 
-                    style="border: 0;" 
-                    loading="lazy">
-                </iframe>
+
+        <div class="directory">
+            <div class="toolbar">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input id="search" type="search" placeholder="Search by name or affiliation" aria-label="Search members" autocomplete="off">
+                </div>
+                <div class="count" id="count" aria-live="polite"></div>
+            </div>
+
+            <div class="table-card">
+            <div class="list-head" role="row">
+                <button type="button" data-sort="last" id="sort-last">Name <i class="bi bi-caret-up-fill arrow"></i></button>
+                <button type="button" data-sort="affil" id="sort-affil">Affiliation <i class="bi bi-caret-up-fill arrow"></i></button>
+            </div>
+            <div class="list-body" id="list">
+                <!-- skeleton while loading -->
+                <div class="member"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:85%"></div></div>
+                <div class="member"><div class="skeleton" style="width:60%"></div><div class="skeleton" style="width:75%"></div></div>
+                <div class="member"><div class="skeleton" style="width:65%"></div><div class="skeleton" style="width:80%"></div></div>
+            </div>
             </div>
         </div>
     </section>
@@ -206,5 +323,154 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script type="text/javascript" src="assets/js/plugins.js"></script>
     <script type="text/javascript" src="assets/js/main.js"></script>
-  </body>
+
+    <script>
+    (function () {
+        var CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8ShkrGKsvbx81-xnBW7_P3Yd1t1sZELhicmM18wbWBEr6ZPra55ycsxqmdwrefA4O60MwrNRsUtP7/pub?gid=27966269&single=true&output=csv";
+        var SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8ShkrGKsvbx81-xnBW7_P3Yd1t1sZELhicmM18wbWBEr6ZPra55ycsxqmdwrefA4O60MwrNRsUtP7/pubhtml?gid=27966269&single=true";
+
+        var listEl = document.getElementById("list");
+        var countEl = document.getElementById("count");
+        var searchEl = document.getElementById("search");
+        var members = [];
+        var sortKey = "last", sortDir = 1;
+
+        /* --- CSV parser (handles quotes, commas, newlines in cells) --- */
+        function parseCSV(text) {
+            var rows = [], row = [], cell = "", inQ = false;
+            for (var i = 0; i < text.length; i++) {
+                var c = text[i];
+                if (inQ) {
+                    if (c === '"') {
+                        if (text[i + 1] === '"') { cell += '"'; i++; }
+                        else inQ = false;
+                    } else cell += c;
+                } else if (c === '"') inQ = true;
+                else if (c === ",") { row.push(cell); cell = ""; }
+                else if (c === "\n" || c === "\r") {
+                    if (c === "\r" && text[i + 1] === "\n") i++;
+                    row.push(cell); rows.push(row); row = []; cell = "";
+                } else cell += c;
+            }
+            if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+            return rows;
+        }
+
+        /* --- Map columns: use header names when present, else assume Last, First, Affiliation --- */
+        function toMembers(rows) {
+            rows = rows.filter(function (r) { return r.some(function (c) { return c.trim() !== ""; }); });
+            if (!rows.length) return [];
+
+            var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+            var looksLikeHeader = head.some(function (h) {
+                return /last|sur|first|name|affil|organi|institu|επώνυμο|όνομα|φορέας|ίδρυμα/.test(h);
+            });
+            var body = looksLikeHeader ? rows.slice(1) : rows;
+
+            // Leading column that only holds row numbers (1, 2, 3 ...) is skipped
+            var firstColNumeric = body.length > 0 && body.every(function (r) {
+                return /^\s*\d+\s*$/.test(r[0] || "");
+            });
+            var off = firstColNumeric ? 1 : 0;
+            var iLast = off, iFirst = off + 1, iAff = off + 2;
+
+            if (looksLikeHeader) {
+                var find = function (re, fb) {
+                    var k = head.findIndex(function (h) { return re.test(h); });
+                    return k === -1 ? fb : k;
+                };
+                iLast  = find(/last|sur|επώνυμο/, iLast);
+                iFirst = find(/first|given|^όνομα/, iFirst);
+                iAff   = find(/affil|organi|institu|φορέας|ίδρυμα/, iAff);
+            }
+            rows = body;
+            return rows.map(function (r) {
+                return {
+                    last:  (r[iLast]  || "").trim(),
+                    first: (r[iFirst] || "").trim(),
+                    affil: (r[iAff]   || "").trim()
+                };
+            }).filter(function (m) { return m.last || m.first; });
+        }
+
+        function esc(s) {
+            return s.replace(/[&<>"']/g, function (c) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+            });
+        }
+        function norm(s) {
+            return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        }
+        function highlight(text, q) {
+            var safe = esc(text);
+            if (!q) return safe;
+            var nt = norm(text), nq = norm(q), idx = nt.indexOf(nq);
+            if (idx === -1 || nt.length !== text.length) return safe;
+            return esc(text.slice(0, idx)) + "<mark>" + esc(text.slice(idx, idx + q.length)) + "</mark>" + esc(text.slice(idx + q.length));
+        }
+
+        function render() {
+            var q = searchEl.value.trim();
+            var nq = norm(q);
+            var shown = members.filter(function (m) {
+                return !nq || norm(m.last + " " + m.first + " " + m.affil).indexOf(nq) !== -1;
+            });
+
+            var coll = new Intl.Collator(["el", "en"], { sensitivity: "base", numeric: true });
+            shown.sort(function (a, b) {
+                var r = sortKey === "last"
+                    ? coll.compare(a.last, b.last) || coll.compare(a.first, b.first)
+                    : coll.compare(a.affil, b.affil) || coll.compare(a.last, b.last);
+                return r * sortDir;
+            });
+
+            countEl.innerHTML = "<strong>" + shown.length + "</strong>" +
+                (q ? " of " + members.length : "") + " members";
+
+            if (!shown.length) {
+                listEl.innerHTML = '<div class="state-msg">No members match “' + esc(q) + '”.</div>';
+                return;
+            }
+
+            listEl.innerHTML = shown.map(function (m, i) {
+                return '<div class="member" role="row">' +
+                    '<div class="name">' + highlight(m.last, q) + ' <span>' + highlight(m.first, q) + '</span></div>' +
+                    '<div class="affil">' + highlight(m.affil, q) + '</div>' +
+                    '</div>';
+            }).join("");
+
+            document.querySelectorAll(".list-head button").forEach(function (b) {
+                var active = b.dataset.sort === sortKey;
+                b.classList.toggle("sorted", active);
+                var icon = b.querySelector(".arrow");
+                icon.className = "bi arrow " + (active && sortDir === -1 ? "bi-caret-down-fill" : "bi-caret-up-fill");
+            });
+        }
+
+        function showError() {
+            countEl.textContent = "";
+            listEl.innerHTML = '<div class="state-msg">The member list could not be loaded. ' +
+                '<a href="' + SHEET_URL + '" target="_blank" rel="noopener">Open it in Google Sheets</a>.</div>';
+        }
+
+        document.querySelectorAll(".list-head button").forEach(function (b) {
+            b.addEventListener("click", function () {
+                if (sortKey === b.dataset.sort) sortDir = -sortDir;
+                else { sortKey = b.dataset.sort; sortDir = 1; }
+                render();
+            });
+        });
+        searchEl.addEventListener("input", render);
+
+        fetch(CSV_URL)
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (text) {
+                members = toMembers(parseCSV(text));
+                if (!members.length) return showError();
+                render();
+            })
+            .catch(showError);
+    })();
+    </script>
+</body>
 </html>
