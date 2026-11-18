@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>HDMS 2026 - Tutorial & Panel</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/main_newest.css" />
+    <link rel="stylesheet" href="assets/css/program.css" />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+      crossorigin="anonymous"
+    />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-138972724-1"
+    ></script>
+    <script
+      src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="assets/css/main_newest.css" />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "UA-138972724-1");
+    </script>        
+  </head>
+
+  <body class="subpage" style="background-color: #f8f9fa;">
+    <header id="header">
+      <div class="inner">
+        <nav id="nav">
+          <a href="index.html">
+            <picture>
+              <source media="(min-width: 1250px)" srcset="images/logo.png" />
+              <source
+                media="(max-width: 1250px)"
+                srcset="images/logo_mobile.png"
+                width="170px;"
+              />
+              <img
+                id="logo"
+                src="images/banner.jpg"
+                alt="HDMS 2026"
+                style="left: 37px"
+              />
+            </picture>
+          </a>
+          <div class="mobile_menu_divider">
+            <img src="images/mobile_menu_divider.png" width="70px;" />
+          </div>
+          
+          <a href="index.html"><b>HOME</b></a>
+          <a href="index.html#topics"><b>TOPICS</b></a>
+          <a href="index.html#venue"><b>VENUE</b></a>
+          <a href="index.html#dates"><b>DATES</b></a>
+
+          <div class="dropdown desktop-only-nav" style="display: inline-block;">
+            <a class="dropdown-toggle" href="#" role="button" id="programMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="cursor: pointer;">
+              <b>PROGRAM</b>
+            </a>
+            <div class="dropdown-menu" aria-labelledby="programMenu">
+              <a class="dropdown-item" href="keynotes.html"><b>KEYNOTES</b></a>
+              <a class="dropdown-item" href="sessions.html#tutorial"><b>TUTORIAL</b></a>
+              <a class="dropdown-item" href="sessions.html#panel"><b>PANEL</b></a>
+              <a class="dropdown-item" href="program.html"><b>DETAILED PROGRAM</b></a>
+            </div>
+          </div>
+
+          <a href="keynotes.html" class="mobile-only-nav"><b>PROGRAM: KEYNOTES</b></a>
+          <a href="sessions.html#tutorial" class="mobile-only-nav"><b>PROGRAM: TUTORIAL</b></a>
+          <a href="sessions.html#panel" class="mobile-only-nav"><b>PROGRAM: PANEL</b></a>
+          <a href="program.html" class="mobile-only-nav"><b>DETAILED PROGRAM</b></a>
+
+          <a href="index.html#committee"><b>ORGANIZATION</b></a>
+          <a href="registration.html"><b>REGISTRATION</b></a>
+          <a href="index.html#social_event"><b>SOCIAL EVENT</b></a>
+          <a href="sponsorship-opportunities.html"><b>SPONSOR OPPORTUNITIES</b></a>
+          
+          <div class="mobile_menu_divider">
+            <img src="images/mobile_menu_divider.png" width="70px;" />
+          </div>
+          <a href="index_gr.html" style="position: absolute; right: 37px"></a>
+        </nav>
+        <a href="#navPanel" class="navPanelToggle">
+          <img src="images/mobile_menu_icon.png" alt="Menu" width="60px;" />
+        </a>
+      </div>
+    </header>
+
+    <div class="container py-5" style="margin-top: 60px; width: 90%; max-width: 1500px;">
+        
+      <section id="tutorial" class="mb-5">
+        <header class="mb-4">
+          <h2 style="color: #015cab; font-weight: bold;">Tutorial</h2>
+          <hr style="width: 60px; border-top: 3px solid #d1223f; margin: 10px 0 0 0;">
+        </header>
+        
+        <div class="py-3 px-2">
+          <!-- Time and Date Indicator -->
+          <h4 class="text-uppercase font-weight-bold mb-2" style="color: #d1223f; letter-spacing: 1px;">
+            Friday, July 3 &nbsp;|&nbsp; 11:30 - 12:30
+          </h4>
+          
+          <!-- Title -->
+          <h3 class="font-weight-bold mb-3" style="color: #015cab; line-height: 1.4;">
+            A Tutorial on NebulaStream: Stream Processing in the Cloud-Edge Continuum
+          </h3>
+          
+          <!-- Speakers -->
+          <div class="pl-3" style="border-left: 2px solid #e9ecef; font-size: 1.2rem; line-height: 1.6;">
+            <p class="mb-1 text-dark">
+              <strong>Thanasis Georgiadis</strong> 
+              <span class="text-muted">— Technische Universität Berlin</span>
+            </p>
+            <p class="mb-0 text-dark">
+              <strong>Yannik Schröder</strong> 
+              <span class="text-muted">— Technische Universität Berlin</span>
+            </p>
+          </div>
+          <p class="mb-0 text-dark">
+              <br>
+              Setup guide for the hands-on parts of the tutorial: <a href="https://tomato-wendeline-4.tiiny.site" target="_blank">PDF guide</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="panel" class="mb-5 pt-4">
+        <header class="mb-4">
+          <h2 style="color: #015cab; font-weight: bold;">Panel Discussion</h2>
+          <hr style="width: 60px; border-top: 3px solid #d1223f; margin: 10px 0 0 0;">
+        </header>
+
+        <div class="py-3 px-2">
+          <!-- Time and Date Indicator -->
+          <h4 class="text-uppercase font-weight-bold mb-3" style="color: #d1223f; letter-spacing: 1px;">
+            Friday, July 3 &nbsp;|&nbsp; 17:00 - 18:00
+          </h4>
+
+          <!-- Panel Title -->
+          <h3 class="font-weight-bold mb-4" style="color: #015cab; line-height: 1.4;">
+            Data Management: the Day After Tomorrow (in Greece/Cyprus and Beyond)
+          </h3>
+
+          <div class="row mt-4">
+            <!-- Organizers Column -->
+            <div class="col-md-4 mb-4 mb-md-0">
+              <h4 class="text-uppercase font-weight-bold mb-3" style="color: #495057; letter-spacing: 0.5px;">Organizers</h4>
+              <ul class="list-unstyled" style="line-height: 1.8; font-size: 1.2rem;">
+                <li class="mb-2">
+                  <strong class="text-dark">Alexandra Meliou</strong><br>
+                  <span class="text-muted">University of Massachusetts, Amherst</span>
+                </li>
+                <li>
+                  <strong class="text-dark">Themis Palpanas</strong><br>
+                  <span class="text-muted">Université Paris Cité</span>
+                </li>
+              </ul>
+            </div>
+            
+            <!-- Panelists Column -->
+            <div class="col-md-8" style="border-left: 1px solid #e9ecef;">
+              <h4 class="text-uppercase font-weight-bold mb-3 pl-2" style="color: #495057; letter-spacing: 0.5px;">Panelists</h4>
+              <ul class="list-unstyled pl-2" style="line-height: 2; font-size: 1.2rem;">
+                <li><strong class="text-dark">Herodotos Herodotou</strong> <span class="text-muted">— Cyprus University of Technology</span></li>
+                <li><strong class="text-dark">Stratos Idreos</strong> <span class="text-muted">— Harvard University</span></li>
+                <li><strong class="text-dark">Yannis Ioannidis</strong> <span class="text-muted">— University of Athens</span></li>
+                <li><strong class="text-dark">John Paparrizos</strong> <span class="text-muted">— Ohio State University & Aristotle University of Thessaloniki</span></li>
+                <li><strong class="text-dark">Evi Pitoura</strong> <span class="text-muted">— University of Ioannina</span></li>
+                <li><strong class="text-dark">Timos Sellis</strong> <span class="text-muted">— Archimedes Research Unit, Athena Research Center</span></li>
+                <li><strong class="text-dark">Nesime Tatbul</strong> <span class="text-muted">— Intel Labs & MIT</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer id="footer" style="background-color: #120d2b; padding: 30px 0;">
+      <div class="inner">
+        <div class="flex">
+          <div class="copyright" style="width: 100%; text-align: center; color: white;">
+            Copyright © 2026:
+            <a
+              href="https://acmsigmod.gr/"
+              style="text-decoration: underline; color: #0dcaf0;"
+              target="_blank"
+              >Hellenic ACM SIGMOD Chapter</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <span onclick="topFunction()" id="top_button" title="Go to top"
+    ><img
+      src="images/up-arrow.png"
+      width="50"
+      onmouseover="hover(this);"
+      onmouseout="unhover(this);"
+    /></span>
+
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/skel.min.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/scroll_to_top.js"></script>
+  <script src="assets/js/program.js"></script>
+
+  </body>
+</html>
