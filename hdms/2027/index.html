@@ -1,1329 +1,606 @@
 <!DOCTYPE html>
-<!--
-	Theory by TEMPLATED
-	templated.co @templatedco
-	Released for free under the Creative Commons Attribution 3.0 license (templated.co/license)
--->
-<html>
+<html lang="en">
   <head>
-    <title>HDMS 2027</title>
     <meta charset="utf-8" />
+    <script>document.documentElement.className = "js";</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
-      crossorigin="anonymous"
+    <title>HDMS 2027 | 21st Hellenic Data Management Symposium</title>
+    <meta
+      name="description"
+      content="HDMS 2027, the 21st Hellenic Data Management Symposium, July 1-2, 2027, Tripoli, Greece."
     />
+    <link rel="stylesheet" href="assets/css/modern.css" type="text/css" />
     <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=UA-138972724-1"
-    ></script>
-    <script
-      src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
-      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-      crossorigin="anonymous"
-    ></script>
-    <link rel="stylesheet" href="assets/css/main_newest.css" />
-
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-138972724-1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-
       gtag("config", "UA-138972724-1");
     </script>
 
     <style>
-      .bold {
-        font-weight: bold;
-      }
 
-      .time {
-        position: relative;
-        float: left;
-      }
-
-      .timeline-wrapper {
-        margin-left: auto;
-        margin-right: auto;
-        padding-left: 80px;
-        min-width: 400px;
-        font-family: "Arial";
-        font-size: 14px;
-        /*border: 1px solid #CCC;*/
-      }
-
-      .StepProgress {
-        position: relative;
-        padding-left: 45px;
-        margin-left: auto;
-        margin-right: auto;
-        list-style: none;
-      }
-
-      .StepProgress::before {
-        display: inline-block;
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 15px;
-        width: 10px;
-        height: 100%;
-        border-left: 2px solid white;
-      }
-
-      .StepProgress-item {
-        position: relative;
-        counter-increment: list;
-      }
-
-      .StepProgress-item:not(:last-child) {
-        padding-bottom: 20px;
-      }
-
-      .StepProgress-item::before {
-        display: inline-block;
-        content: "";
-        position: absolute;
-        left: -30px;
-        height: 100%;
-        width: 10px;
-      }
-
-      .StepProgress-item::after {
-        content: "";
-        display: inline-block;
-        position: absolute;
-        top: 0;
-        left: -37px;
-        width: 12px;
-        height: 12px;
-        border: 2px solid white;
-        border-radius: 50%;
-        background-color: white;
-      }
-
-      .StepProgress-item.is-done::before {
-        border-left: 2px solid white;
-      }
-
-      .StepProgress-item.is-done::after {
-        /*content: "?";*/
-        font-size: 10px;
-        color: green;
-        text-align: center;
-        border: 2px solid white;
-        background-color: white;
-      }
-
-      .StepProgress strong {
-        display: block;
-      }
-
-      h2 a:hover {
-        color: rgb(129, 197, 254) !important;
-      }
     </style>
   </head>
 
   <body>
-    <header id="header">
-      <div class="inner">
-        <nav id="nav">
-          <a href="index.html">
-            <picture>
-              <source media="(min-width: 1250px)" srcset="images/logo.png" />
-              <source
-                media="(max-width: 1250px)"
-                srcset="images/logo_mobile.png"
-                width="170px;"
-              />
-              <img
-                id="logo"
-                src="images/banner.jpg"
-                alt="HDMS 2027"
-                style="left: 37px"
-              />
-            </picture>
-          </a>
-          <div class="mobile_menu_divider">
-            <img src="images/mobile_menu_divider.png" width="70px;" />
-          </div>
-          
-          <a href="index.html"><b>HOME</b></a>
-          <a href="#topics"><b>TOPICS</b></a>
-          <a href="#venue"><b>VENUE</b></a>
-          <a href="#dates"><b>DATES</b></a>
-
-          <!-- <div class="dropdown desktop-only-nav" style="display: inline-block;">
-            <a class="dropdown-toggle" href="#" role="button" id="programMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="cursor: pointer;">
-              <b>PROGRAM</b>
-            </a>
-            <div class="dropdown-menu" aria-labelledby="programMenu">
-              <a class="dropdown-item" href="keynotes.html"><b>KEYNOTES</b></a>
-              <a class="dropdown-item" href="sessions.html#tutorial"><b>TUTORIAL</b></a>
-              <a class="dropdown-item" href="sessions.html#panel"><b>PANEL</b></a>
-              <a class="dropdown-item" href="program.html"><b>DETAILED PROGRAM</b></a>
-            </div>
-          </div>
-
-          <a href="keynotes.html" class="mobile-only-nav"><b>PROGRAM: KEYNOTES</b></a>
-          <a href="sessions.html#tutorial" class="mobile-only-nav"><b>PROGRAM: TUTORIAL</b></a>
-          <a href="sessions.html#panel" class="mobile-only-nav"><b>PROGRAM: PANEL</b></a>
-          <a href="program.html" class="mobile-only-nav"><b>DETAILED PROGRAM</b></a> -->
-
-          <a href="#committee"><b>ORGANIZATION</b></a>
-          <!-- <a href="registration.html"><b>REGISTRATION</b></a> -->
-          <a href="#social_event"><b>SOCIAL EVENT</b></a>
-          <!-- <a href="sponsorship-opportunities.html"><b>SPONSOR OPPORTUNITIES</b></a> -->
-          
-          <div class="mobile_menu_divider">
-            <img src="images/mobile_menu_divider.png" width="70px;" />
-          </div>
-          <a href="index_gr.html" style="position: absolute; right: 37px"></a>
-        </nav>
-        <a href="#navPanel" class="navPanelToggle">
-          <img src="images/mobile_menu_icon.png" alt="Menu" width="60px;" />
+    <!-- ======================= TOP BAR ======================= -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="HDMS 2027 home">
+          <span class="name">HDMS <span>2027</span></span>
+          <span class="place">Tripoli · Greece</span>
         </a>
+
+        <button class="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
+
+        <ul class="menu" style="display: flex; justify-content: right; align-items: center;">
+          <li>
+            <button>General Information <svg class="chev" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <ul class="dropdown">
+              <li><a href="#about">About HDMS 2027</a></li>
+              <li><a href="#organization">Organizing Committee</a></li>
+              <li><a href="#pc">Program Committee</a></li>
+            </ul>
+          </li>
+          <li>
+            <button>Call for Contributions <svg class="chev" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <ul class="dropdown">
+              <li><a href="#tracks">Overview</a></li>
+              <li><a href="#trackA">Track A: Published papers</a></li>
+              <li><a href="#trackB">Track B: Unpublished work</a></li>
+              <li><a href="#trackC">Track C: PhD student posters</a></li>
+              <li><a href="#topics">Topics of Interest</a></li>
+              <li><a href="#award">Doctoral Dissertation Award</a></li>
+            </ul>
+          </li>
+          <li>
+            <button>Dates &amp; Guidelines <svg class="chev" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <ul class="dropdown">
+              <li><a href="#dates">Important Dates</a></li>
+              <li><a href="#guidelines">Submission Guidelines</a></li>
+              <li><a href="#format">Conference Format</a></li>
+            </ul>
+          </li>
+          <li><a href="#sponsors">Sponsorship</a></li>
+          <li>
+            <button>Participant Information <svg class="chev" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <ul class="dropdown">
+              <li><a href="#venue">Venue</a></li>
+              <li><a href="#social">Social Event</a></li>
+              <!-- <li><a href="registration.html">Registration</a></li> -->
+            </ul>
+          </li>
+          <!-- Program menu (enable when the program is ready):
+          <li>
+            <button>Program</button>
+            <ul class="dropdown">
+              <li><a href="keynotes.html">Keynotes</a></li>
+              <li><a href="sessions.html#tutorial">Tutorial</a></li>
+              <li><a href="sessions.html#panel">Panel</a></li>
+              <li><a href="program.html">Detailed Program</a></li>
+            </ul>
+          </li>
+          <li><a href="sponsorship-opportunities.html">Sponsor Opportunities</a></li>
+          -->
+        </ul>
       </div>
     </header>
 
-    <section style="background-color: #015cab">
-      <!-- <img src="images/banner.jpg" width="100%"> -->
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="top">
       <picture>
-        <source
-          media="(min-width: 1250px)"
-          srcset="images/banner_new_no_dates.png"
-        />
-        <source
-          media="(max-width: 750px)"
-          srcset="images/banner_mobile3_new_no_dates.png"
-        />
-        <img
-          src="images/banner_mobile3_new_no_dates.png"
-          alt="HDMS banner"
-          width="100%"
-        />
+        <source media="(max-width: 750px)" srcset="images/banner_mobile3_new_no_dates.png" />
+        <img class="banner" src="images/banner_new_no_dates.png" alt="HDMS – Hellenic Data Management Symposium" />
       </picture>
-    </section>
-
-    <section style="background-color: #015cab">
-      <div id="banner_wrapper"></div>
-    </section>
-    <section id="one" class="wrapper" style="padding-bottom: 2vh !important">
-      <div class="inner" style="text-align: justify">
-        <div class="row 200%">
-          <div class="12u 12u$(medium)" style="text-align: justify">
-            <p>
-              The Hellenic Data Management Symposium (HDMS) is the annual forum
-              for the Greek data management community to present and discuss recent
-              advances in the field. The 21st HDMS will be held on <b>July 1-2, 2027</b>
-              in <b>Tripoli</b>, Greece, hosted by the Department of Informatics and
-              Telecommunications at the University of the Peloponnese.
-            </p>
-
-            <p>
-              The program will include academic and industry talks, keynotes, a panel,
-              poster and demo sessions, a dedicated PhD poster session, and social
-              activities. HDMS does not publish formal proceedings, and warmly encourages
-              researchers to present work that has recently appeared in other venues
-              alongside new and ongoing work.
-            </p>
-            <p>
-            Several sessions may be held in <b>English</b> to welcome international students
-            and colleagues who are part of the Greek data management community.
-            If you can only present in English, you are very welcome to submit.
-            </p>
-            <div style="border-left: 4px solid #2c3e50; padding: 12px 16px; margin: 20px 0; background-color: #f9f9f9;">
-              <p style="margin: 0;">
-                <b>Hellenic ACM SIGMOD Doctoral Dissertation Award:</b> The
-                <a href="https://acmsigmod.gr/call_for_nominations_doctoral_dissertation_award.html" target="_blank">Hellenic ACM SIGMOD Doctoral Dissertation Award</a>
-                recognizes outstanding doctoral research in the Hellenic data management community
-                and will be presented at HDMS 2027. We encourage PhD advisors to nominate dissertations.
-              </p>
-              <p style="margin: 0; margin-top: 20px;">
-              To nominate a dissertation for the award, please click
-                <a href="https://acmsigmod.gr/call_for_nominations_doctoral_dissertation_award.html" target="_blank">
-                  here</a>.
-              </p>              
+      <div class="hero-strip">
+        <div class="hero-strip-inner">
+          <div>
+            <h1>21<sup>st</sup> Hellenic Data Management Symposium 2027</h1>
+            <div class="meta">
+              <a href="https://en.wikipedia.org/wiki/Tripoli,_Greece" target="_blank">Tripoli</a>, Greece
+              — July 1-2, 2027 —
+              <a href="http://www.uop.gr/" target="_blank">University of the Peloponnese</a>
             </div>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary" href="#tracks">Call for Contributions</a>
+            <a class="btn btn-ghost" href="#dates">Important Dates</a>
           </div>
         </div>
       </div>
     </section>
 
-    <div id="third_header">Conference Format:</div>
+    <div class="page">
+      <main>
+        <div class="band">
+        <div class="notice">
+          <b>Submission deadline (all tracks):</b> Friday, April 23, 2027.
+          <a href="#dates">View Important Dates</a>
+        </div>
 
-    <section id="conference-timeline">
-      <div class="conference-center-line" style="height: 78%"></div>
-      <div class="conference-timeline-content">
-        <div class="timeline-article">
-          <div class="content-left-container">
-            <div class="content-left">
-              <p>
-                To help the Greek community build a consistent corpus of data management
-                terminology, all accepted contributions must provide a title and abstract
-                in Greek. This is not required at submission time.
-              </p>
-            </div>
-          </div>
-          <div
-            class="content-right-container"
-            id="submission_site"
-            style="margin-top: 3% !important"
-          >
-            <div class="content-right">
-              <p>
-                Submit all contributions electronically as PDF via [SUBMISSION SITE URL],
-                <!-- <a href="https://cmt3.research.microsoft.com/"> Microsoft CMT</a>, -->
-                selecting the track that matches your submission type.
-              </p>
-            </div>            
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- <p
-      style="
-        padding: 1em;
-        width: 60%;
-        margin: auto;
-        margin-bottom: 5vh;
-        border: 1px solid black;
-      "
-    >
-      The <a href="https://cmt3.research.microsoft.com/"> Microsoft CMT Service</a> was used for managing the
-      peer-reviewing process for this conference. This service was provided for
-      free by Microsoft and they bore all expenses, including costs for Azure
-      cloud services as well as for software development and support.
-    </p> -->
-    <section
-      id="topics"
-      style="
-        background-color: #015cab;
-        margin: auto;
-        padding: 32px;
-        text-align: center;
-        vertical-align: middle;
-      "
-    >
-      <h2 class="font_stroke">TOPICS</h2>
-    </section>
-
-    <div id="second_header">
-      <p>
-        <br /><br />We invite submissions to three tracks:<br />
-        (A) Previously-published peer-reviewed papers<br />
-        (B) Unpublished work (individual research, collaborations, projects)<br />
-        (C) PhD student posters
-      </p>
-
-      <div id="third_header">Track A: Previously-published peer-reviewed papers</div>
-      <div class="inner" style="text-align: justify">
-        <div class="row 100%">
-          <div class="12u 12u$(medium)" style="text-align: justify; color: black; margin-top: 16px">
-            <p style="margin-top: 30px; margin-bottom: 0px;">This track showcases strong work by the community that has recently been published at leading international venues in data management and related areas.</p>
-          </div>
-        </div>
-      </div>
-      <br />
-      <ul style="width: 45%; margin: auto; text-align: justify">
-        <li>Papers presented or accepted at leading international data management conferences or journals, in any track. Examples include, but are not limited to, SIGMOD, VLDB, PODS, ICDE, EDBT, ICDT, CIKM, SIGIR, KDD, WWW, MDM, SoCC, DEBS, MLSys, their associated workshops, and relevant journals.</li>
-        <li>Papers must have been published or accepted no earlier than January 2025.</li>
-        <li>Both long and short papers in any category are welcome (e.g., research, industry, experiments and analysis, vision, demonstration).</li>
-      </ul>
-      <div class="inner" style="text-align: justify">
-        <div class="row 100%">
-          <div class="12u 12u$(medium)" style="text-align: justify; color: black; margin-top: 16px">
-            <p>Submissions will undergo a light review by the Program Committee to verify their eligibility and relevance to the symposium. Accepted contributions will be included in the program as long talks, short talks, posters or demos, depending on program constraints. Authors may indicate their preferred presentation format in the submission form. We will try, but cannot guarantee, to accommodate all preferences.</p>
-          </div>
-        </div>
-      </div>
-      <br />
-      <div id="third_header">Track B: Unpublished Work (individual research, collaborations, projects)</div>
-      <div class="inner" style="text-align: justify">
-        <div class="row 100%">
-          <div class="12u 12u$(medium)" style="text-align: justify; color: black; margin-top: 16px">
-            <p style="margin-top: 30px; margin-bottom: 0px;">This track offers a venue for interactively showcasing emerging research results, prototypes or full-fledged systems. We also welcome projects and collaborations, such as European or national projects and industry–academia partnerships, to showcase their goals, results, and prototypes.</p>
-          </div>
-        </div>
-      </div>
-      <br />
-      <ul style="width: 45%; margin: auto; text-align: justify">
-        <li><b>System demonstrations:</b> Demonstrations of research prototypes, tools, platforms, and fully developed systems. The abstract should describe the system and the planned demonstration scenario. A link to a short video (up to 5 minutes) is encouraged.</li>
-        <li><b>Research posters:</b> New research results, preliminary findings, and work in progress.</li>
-      </ul>
-      <div class="inner" style="text-align: justify">
-        <div class="row 100%">
-          <div class="12u 12u$(medium)" style="text-align: justify; color: black; margin-top: 16px">
-            <p>Submissions will be reviewed by the program committee for relevance and quality. Accepted contributions will be presented in the poster and demo session.</p>
-          </div>
-        </div>
-      </div>
-      <br />
-      <div id="third_header">Track C: PhD student posters</div>
-      <div class="inner" style="text-align: justify">
-        <div class="row 100%">
-          <div class="12u 12u$(medium)" style="text-align: justify; color: black; margin-top: 16px">
-            <p style="margin-top: 30px; margin-bottom: 0px;">This track gives PhD students the opportunity to present their doctoral research as a whole, receive feedback from senior members of the community, and connect with peers.</p>
-          </div>
-        </div>
-      </div>
-      <br />
-      <ul style="width: 45%; margin: auto; text-align: justify">
-        <li>The presenter must be a PhD student, enrolled in a doctoral program at the time of the symposium; early-stage students may focus on the problem and planned approach.</li>
-        <li>The PhD student must be the primary or the sole author of the submission.</li>
-        <li>Students will also have the opportunity to compete for the Best PhD Poster Award, selected by a jury of Program Committee members.</li>
-      </ul>
-      <div class="inner" style="text-align: justify">
-        <div class="row 100%">
-          <div class="12u 12u$(medium)" style="text-align: justify; color: black; margin-top: 16px">
-            <p>Submissions will be reviewed by the Program Committee. Accepted students will present a poster in a dedicated PhD poster session.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <br />
-
-    <div id="third_header">
-      All three tracks welcome work on any aspect of data management, including but not limited to:
-    </div>
-    <br />
-
-    <section id="conference-timeline">
-      <div class="conference-center-line"></div>
-      <div class="conference-timeline-content">
-        <div class="timeline-article">
-          <div class="content-left-container">
-            <div class="content-left">
-              <p><b>Core database technologies:</b> query processing and optimization, storage and indexing, transaction processing and concurrency control, OLTP and OLAP.</p>
-            </div>
-          </div>
-          <div class="content-right-container">
-            <div class="content-right">
-              <p><b>Modern data management architectures:</b> cloud and serverless data management, data lakes and lakehouses, stream processing, cross-platform and federated systems, blockchain databases.</p>
-            </div>
-          </div>
-          <div class="meta-date">
-            <span class="date"></span>
-            <span class="month"></span>
-          </div>
-        </div>
-        <div class="timeline-article">
-          <div class="content-left-container">
-            <div class="content-left">
-              <p><b>Data management and AI:</b> learned database components, data management for machine learning, LLMs and agents for data management, data systems for agentic AI pipelines, retrieval-augmented generation.</p>
-            </div>
-          </div>
-          <div class="content-right-container">
-            <div class="content-right">
-              <p><b>Vector and high-dimensional data:</b> time series, data series, embeddings, and vector databases.</p>
-            </div>
-          </div>
-          <div class="meta-date">
-            <span class="date"></span>
-            <span class="month"></span>
-          </div>
-        </div>
-        <div class="timeline-article">
-          <div class="content-left-container">
-            <div class="content-left">
-              <p><b>Models and languages:</b> graph data management, knowledge graphs, RDF, semi-structured data, metadata management, probabilistic data.</p>
-            </div>
-          </div>
-          <div class="content-right-container">
-            <div class="content-right">
-              <p><b>Performance and scalability:</b> distributed and parallel processing, hardware acceleration, new hardware technologies.</p>
-            </div>
-          </div>
-          <div class="meta-date">
-            <span class="date"></span>
-            <span class="month"></span>
-          </div>
-        </div>
-        <div class="timeline-article">
-          <div class="content-left-container">
-            <div class="content-left">
-              <p><b>Data integration, cleaning, quality, provenance,</b> and data discovery.</p>
-            </div>
-          </div>
-          <div class="content-right-container">
-            <div class="content-right">
-              <p><b>Data management applications:</b> geospatial and mobile data, scientific data, IoT, social networks, data warehouses.</p>
-            </div>
-          </div>
-          <div class="meta-date">
-            <span class="date"></span>
-            <span class="month"></span>
-          </div>
-        </div>
-        <div class="timeline-article">
-          <div class="content-left-container">
-            <div class="content-left">
-              <p><b>Confluence of data management</b> with information retrieval, knowledge management, natural language processing, and data mining.</p>
-            </div>
-          </div>
-          <div class="content-right-container">
-            <div class="content-right">
-              <p><b>Responsible and sustainable data management:</b> security, privacy, fairness, user interfaces, and energy efficiency.</p>
-            </div>
-          </div>
-          <div class="meta-date">
-            <span class="date"></span>
-            <span class="month"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="guidelines"
-      style="
-        background-color: #015cab;
-        margin: auto;
-        padding: 32px;
-        text-align: center;
-        vertical-align: middle;
-      "
-    >
-      <h2 class="font_stroke">SUBMISSION GUIDELINES</h2>
-    </section>
-      <div class="inner" style="text-align: justify">
-        <div class="row 100%">
-          <div class="12u 12u$(medium)" style="text-align: justify; color: black; margin-top: 30px">
-            <p style="text-align: justify; margin-bottom: 0px;">
-              Submit all contributions electronically as PDF via [SUBMISSION SITE URL], selecting the track that matches your submission type.
-            </p>
-          </div>
-        </div>
-      </div>
-    <div id="second_header">
-      <br />
-      <ul style="width: 45%; margin: auto; text-align: justify">
-        <li><b>Track A:</b> Upload a PDF of the paper in its original format and length, and include its DOI. If the DOI is not yet available because acceptance is very recent, provide a link to arXiv or a similar repository. Authors can state their preferred presentation format (long talk, short talk, poster, or demonstration) in the submission form.</li>
-        <li><b>Track B:</b> Submit an extended abstract of up to 2 pages (references excluded) in the 2-column <a href="https://www.acm.org/publications/proceedings-template" target="_blank">ACM proceedings format</a>.</li>
-        <li><b>Track C:</b> Submit an extended abstract of up to 2 pages (references excluded) in the 2-column <a href="https://www.acm.org/publications/proceedings-template" target="_blank">ACM proceedings format</a>, describing the overall research problem, the approach, results so far, and planned next steps. Include the name and affiliation of the PhD advisor(s) and the expected year of graduation.</li>
-      </ul>
-      <div class="inner" style="text-align: justify">
-        <div class="row 100%">
-          <div class="12u 12u$(medium)" style="text-align: justify; color: black; margin-top: 16px">
-            <p>A work may be submitted to only one track. At least one author of each accepted contribution must register and present in person.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <br />
-
-    <!-- <section id="schedule" class="wrapper">
-		<br>
-
-
-		<div id="third_header">
-			The following evaluation principles will apply
-		</div>
-		
-
-		<div id="Research">
-			<p><b style="color:#015CAB; font-size:22px;">RESEARCH TRACK</b> <br />Submissions recently accepted at top
-				international conferences or journals are automatically accepted. Examples include but are not limited
-				to SIGMOD, VLDB, PODS, ICDE, EDBT, SIGIR, KDD, WWW, MDM, SoCC, DEBS, MLSys, and associated workshops.
-				Each submission should include the DOI link of the original paper.</p>
-		</div>
-		<div id="Working_track">
-			<p><b style="color:#015CAB; font-size:24px;">WORKING IDEAS</b> <br />The Working Ideas track accepts
-				original work, ongoing work, and position/vision statements. Authors should submit a 1 page PDF in ACM
-				SIGMOD format. Submissions will be reviewed by the PC and chosen for presentation or poster.</p>
-		</div>
-		<div id="img_circle" style="position:absolute; width:30%; vertical-align:middle;"><img id="img_c"
-				src="images/Blue_Circle_with_Dots.png"></div>
-		<div id="Demos">
-			<p><b style="color:#015CAB; font-size:22px;">DEMOS</b> <br />This track accepts demonstrations of innovative
-				data-intensive applications, systems, algorithms, etc. Authors should submit a 1 page PDF in ACM SIGMOD
-				format. Submissions will be reviewed by the PC. If submitting an already published demonstration at a
-				top conference, only the DOI is needed (and it will be an automatic accept).</p>
-		</div>
-	</section> -->
-
-    <section
-      id="venue"
-      style="
-        background-color: #015cab;
-        margin: auto;
-        padding: 32px;
-        text-align: center;
-        vertical-align: middle;
-        display: hidden;
-      "
-    >
-      <h2 class="font_stroke">VENUE</h2>
-    </section>
-    <br />
-    <div class="inner" style="text-align: justify">
-      <div class="row 200%">
-        <div class="12u 12u$(medium)" style="text-align: justify; color: black; margin-top: 30px">
+        <!-- ======================= ABOUT ======================= -->
+        <section class="block" id="about">
+          <p class="kicker">General Information</p>
+          <h2>About HDMS 2027</h2>
           <p>
-            HDMS 2027 will take place in Tripoli (July 1-2, 2027) at the <a href="https://www.uop.gr/" target="_blank">University of the Peloponnese</a>.</p>
-          <!-- <div style="display:flex; gap: 16px; margin-top: 16px; margin-bottom: 16px"" >
-            <img id="entrance" src="images/entrance.png" style="width: 50%; height: auto;"/>
-            <img id="amphitheater" src="images/amphitheater.png" style="width: 50%; height: auto;"/>
-          </div> -->
-          <div style="display: flex; justify-content: center; margin-top: 32px; margin-bottom: 32px;">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4169.466829135443!2d22.3692338123098!3d37.527245471931636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1361cd8f3d966227%3A0xa7ca42cc7c0293cb!2sUniversity%20of%20Peloponnese!5e1!3m2!1sen!2sgr!4v1794991571157!5m2!1sen!2sgr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          </div>
-          <!-- <p>
-            HDMS 2027 will take place in Tripoli ([START_DATE] - [END_DATE] 2027), at
-            the Congress Venue of the 5-star
-            <a href="#" target="_blank">
-              [HOTEL_NAME]</a
-            >. [HOTEL_NAME] Congress & Spa is situated in one of Tripoli's most
-            prestigious locations, blending serene parkland surroundings with
-            easy access to the city center. Perched on a hillside, the hotel
-            offers sweeping views of [LANDMARK_NAME] and the historic cityscape.
-            Guests can unwind at the spa and wellness center, designed to
-            provide relaxation and rejuvenation after a day of academic
-            sessions. The hotel's elegant interiors and attentive service ensure
-            a refined and seamless experience for all attendees.
+            The Hellenic Data Management Symposium (HDMS) is the annual forum for the Greek data
+            management community to present and discuss recent advances in the field. The 21st
+            HDMS will be held on <b>July 1-2, 2027</b> in
+            <a href="https://en.wikipedia.org/wiki/Tripoli,_Greece" target="_blank">Tripoli</a>,
+            Greece, hosted by the
+            <a href="http://www.uop.gr/tmima-pliroforikis-kai-tilepikoinonion" target="_blank">Department of Informatics and Telecommunications</a>
+            at the <a href="http://www.uop.gr/" target="_blank">University of the Peloponnese</a>.
           </p>
-
           <p>
-            We have secured special prices for the HDMS 2027 attendees from [START_DATE]
-            to [END_DATE_PLUS], 2027:
+            The program will include academic and industry talks, keynotes, a panel, poster and
+            demo sessions, a dedicated PhD poster session, and social activities. HDMS does not
+            publish formal proceedings, and warmly encourages researchers to present work that
+            has recently appeared in other venues alongside new and ongoing work.
           </p>
+          <p>
+            Several sessions may be held in English to welcome international students and
+            colleagues who are part of the Greek data management community. If you can only
+            present in English, you are very welcome to submit.
+          </p>
+        </section>
 
-          <ul style="margin: auto; text-align: justify">
+
+        </div>
+
+        <div class="band">
+
+        <!-- ======================= CALL FOR CONTRIBUTIONS ======================= -->
+        <section class="block" id="tracks">
+          <h2>Call for Contributions</h2>
+          <p>We invite submissions to three tracks.</p>
+
+          <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" id="tab-trackA" aria-controls="trackA" aria-selected="true">
+              <span class="letter">A</span>
+              <span class="title">Previously-published peer-reviewed papers</span>
+            </button>
+            <button class="tab" role="tab" id="tab-trackB" aria-controls="trackB" aria-selected="false">
+              <span class="letter">B</span>
+              <span class="title">Unpublished work</span>
+            </button>
+            <button class="tab" role="tab" id="tab-trackC" aria-controls="trackC" aria-selected="false">
+              <span class="letter">C</span>
+              <span class="title">PhD student posters</span>
+            </button>
+          </div>
+
+          <div class="panel active" role="tabpanel" id="trackA" aria-labelledby="tab-trackA">
+            <h3>Track A: Previously-published peer-reviewed papers</h3>
+            <p>
+              This track showcases strong work by the community that has recently been published
+              at leading international venues in data management and related areas.
+            </p>
+            <ul>
+              <li>
+                Papers presented or accepted at leading international data management
+                conferences or journals, in any track. Examples include, but are not limited to,
+                SIGMOD, VLDB, PODS, ICDE, EDBT, ICDT, CIKM, SIGIR, KDD, WWW, MDM, SoCC, DEBS,
+                MLSys, their associated workshops, and relevant journals.
+              </li>
+              <li>Papers must have been published or accepted no earlier than January 2025.</li>
+              <li>
+                Both long and short papers in any category are welcome (e.g., research, industry,
+                experiments and analysis, vision, demonstration).
+              </li>
+            </ul>
+            <p>
+              Submissions will undergo a light review by the Program Committee to verify their
+              eligibility and relevance to the symposium. Accepted contributions will be included
+              in the program as long talks, short talks, posters or demos, depending on program
+              constraints. Authors may indicate their preferred presentation format in the
+              submission form. We will try, but cannot guarantee, to accommodate all preferences.
+            </p>
+          </div>
+
+          <div class="panel" role="tabpanel" id="trackB" aria-labelledby="tab-trackB">
+            <h3>Track B: Unpublished Work (individual research, collaborations, projects)</h3>
+            <p>
+              This track offers a venue for interactively showcasing emerging research results,
+              prototypes or full-fledged systems. We also welcome projects and collaborations,
+              such as European or national projects and industry–academia partnerships, to
+              showcase their goals, results, and prototypes.
+            </p>
+            <ul>
+              <li>
+                <b>System demonstrations:</b> Demonstrations of research prototypes, tools,
+                platforms, and fully developed systems. The abstract should describe the system
+                and the planned demonstration scenario. A link to a short video (up to 5 minutes)
+                is encouraged.
+              </li>
+              <li>
+                <b>Research posters:</b> New research results, preliminary findings, and work in
+                progress.
+              </li>
+            </ul>
+            <p>
+              Submissions will be reviewed by the program committee for relevance and quality.
+              Accepted contributions will be presented in the poster and demo session.
+            </p>
+          </div>
+
+          <div class="panel" role="tabpanel" id="trackC" aria-labelledby="tab-trackC">
+            <h3>Track C: PhD student posters</h3>
+            <p>
+              This track gives PhD students the opportunity to present their doctoral research as
+              a whole, receive feedback from senior members of the community, and connect with
+              peers.
+            </p>
+            <ul>
+              <li>
+                The presenter must be a PhD student, enrolled in a doctoral program at the time
+                of the symposium; early-stage students may focus on the problem and planned
+                approach.
+              </li>
+              <li>The PhD student must be the primary or the sole author of the submission.</li>
+              <li>
+                Students will also have the opportunity to compete for the Best PhD Poster Award,
+                selected by a jury of Program Committee members.
+              </li>
+            </ul>
+            <p>
+              Submissions will be reviewed by the Program Committee. Accepted students will
+              present a poster in a dedicated PhD poster session.
+            </p>
+          </div>
+
+          <h3 id="topics">Topics of Interest</h3>
+          <p>
+            All three tracks welcome work on any aspect of data management, including but not
+            limited to:
+          </p>
+          <ul class="topics">
+            <li><b>Core database technologies:</b> query processing and optimization, storage and indexing, transaction processing and concurrency control, OLTP and OLAP.</li>
+            <li><b>Modern data management architectures:</b> cloud and serverless data management, data lakes and lakehouses, stream processing, cross-platform and federated systems, blockchain databases.</li>
+            <li><b>Data management and AI:</b> learned database components, data management for machine learning, LLMs and agents for data management, data systems for agentic AI pipelines, retrieval-augmented generation.</li>
+            <li><b>Vector and high-dimensional data:</b> time series, data series, embeddings, and vector databases.</li>
+            <li><b>Models and languages:</b> graph data management, knowledge graphs, RDF, semi-structured data, metadata management, probabilistic data.</li>
+            <li><b>Performance and scalability:</b> distributed and parallel processing, hardware acceleration, new hardware technologies.</li>
+            <li><b>Data integration, cleaning, quality, provenance,</b> and data discovery.</li>
+            <li><b>Data management applications:</b> geospatial and mobile data, scientific data, IoT, social networks, data warehouses.</li>
+            <li><b>Confluence of data management</b> with information retrieval, knowledge management, natural language processing, and data mining.</li>
+            <li><b>Responsible and sustainable data management:</b> security, privacy, fairness, user interfaces, and energy efficiency.</li>
+          </ul>
+        </section>
+
+        <section class="block" id="award">
+          <div class="callout">
+            <h3 style="margin-top: 0">Hellenic ACM SIGMOD Doctoral Dissertation Award</h3>
+            <p style="margin: 0">
+              The
+              <a href="https://acmsigmod.gr/doctoral_dissertation_award.html" target="_blank">Hellenic ACM SIGMOD Doctoral Dissertation Award</a>
+              recognizes outstanding doctoral research in the Hellenic data management community
+              and will be presented at HDMS 2027. We encourage PhD advisors to
+              <a href="https://acmsigmod.gr/call_for_nominations_doctoral_dissertation_award.html" target="_blank">nominate dissertations</a>.
+            </p>
+          </div>
+        </section>
+
+        </div>
+
+        <div class="band">
+
+        <!-- ======================= DATES & GUIDELINES ======================= -->
+        <section class="block" id="dates">
+          <p class="kicker">Dates &amp; Guidelines</p>
+          <h2>Important Dates</h2>
+          <p>All deadlines are 11:59 pm AoE.</p>
+          <ul class="timeline">
+            <li><span class="when">Friday, April 23, 2027</span><span class="what">Submission deadline (all tracks)</span></li>
+            <li><span class="when">Friday, May 14, 2027</span><span class="what">Notification of acceptance</span></li>
+            <li><span class="when">Friday, May 28, 2027</span><span class="what">Greek title and abstract due</span></li>
+            <li><span class="when">July 1-2, 2027</span><span class="what">Symposium</span></li>
+          </ul>
+        </section>
+
+        <section class="block" id="guidelines">
+          <p class="kicker">Dates &amp; Guidelines</p>
+          <h2>Submission Guidelines</h2>
+          <ul>
             <li>
-              Single room with American Breakfast: ([PRICE] + [FEE] resilience fee in
-              the climate crisis) / day
+              Submit all contributions electronically as PDF via [SUBMISSION SITE URL],
+              selecting the track that matches your submission type.
             </li>
             <li>
-              Double room with American Breakfast: ([PRICE] + [FEE] resilience fee in
-              the climate crisis) / day
+              <b>Track A:</b> Upload a PDF of the paper in its original format and length, and
+              include its DOI. If the DOI is not yet available because acceptance is very recent,
+              provide a link to arXiv or a similar repository. Authors can state their preferred
+              presentation format (long talk, short talk, poster, or demonstration) in the
+              submission form.
+            </li>
+            <li>
+              <b>Track B:</b> Submit an extended abstract of up to 2 pages (references excluded)
+              in the 2-column
+              <a href="https://www.acm.org/publications/proceedings-template" target="_blank">ACM proceedings format</a>.
+            </li>
+            <li>
+              <b>Track C:</b> Submit an extended abstract of up to 2 pages (references excluded)
+              in the 2-column
+              <a href="https://www.acm.org/publications/proceedings-template" target="_blank">ACM proceedings format</a>,
+              describing the overall research problem, the approach, results so far, and planned
+              next steps. Include the name and affiliation of the PhD advisor(s) and the expected
+              year of graduation.
+            </li>
+            <li>
+              A work may be submitted to only one track. At least one author of each accepted
+              contribution must register and present in person.
             </li>
           </ul>
-          <br />
+        </section>
 
+        <section class="block" id="format">
+          <p class="kicker">Dates &amp; Guidelines</p>
+          <h2>Conference Format</h2>
           <p>
-            To secure the special price, please book your room via the website
-            of the
-            <a href="#" target="_blank">hotel</a>
-            using booking code <b>[BOOKING_CODE]</b>
-          </p>
-          <p style="color: red; text-decoration: underline">
-            <b>Attention</b>: the booking code for discounted stay at the HDMS
-            venue is valid only for up to 3 nights from [START_DATE] to [END_DATE_PLUS]. Please
-            select your dates of stay first and the number of persons (1 for
-            single, 2 for double room). Then, click booking code and enter the
-            promo code. Finally, you can select the room and proceed to payment.
+            To help the Greek community build a consistent corpus of data management
+            terminology, all accepted contributions must provide a title and abstract in Greek.
+            This is not required at submission time.
           </p>
           <p>
-            <a
-              href="#"
-              target="_blank"
-              style="font-style: italic; font-weight: bold"
-            >
-              * [FEE] climate resilience fees are applied since [FEE_START_DATE] to all
-              5-star hotel rooms
-            </a>
-          </p> -->
+            Submit all contributions electronically as PDF via [SUBMISSION SITE URL],
+            selecting the track that matches your submission type.
+          </p>
+        </section>
+
         </div>
-      </div>
-    </div>
-    <section id="dates" class="wrapper style1 special" style="padding: 24px">
-      <h2 class="font_stroke">IMPORTANT DATES</h2>
 
-      <i>All deadlines are 11:59 pm AoE.</i><br />
+        <div class="band">
 
-      <u><b>Submission deadline (all tracks):</b> Friday, April 23, 2027</u><br />
+        <!-- ======================= PARTICIPANT INFORMATION ======================= -->
+        <section class="block" id="venue">
+          <p class="kicker">Participant Information</p>
+          <h2>Venue</h2>
+          <p>
+            HDMS 2027 will take place in Tripoli (July 1-2, 2027) at the
+            <a href="http://www.uop.gr/" target="_blank">University of the Peloponnese</a>.
+          </p>
+          <iframe
+            class="map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4169.466829135443!2d22.3692338123098!3d37.527245471931636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1361cd8f3d966227%3A0xa7ca42cc7c0293cb!2sUniversity%20of%20Peloponnese!5e1!3m2!1sen!2sgr!4v1794991571157!5m2!1sen!2sgr"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Map: University of the Peloponnese, Tripoli"
+          ></iframe>
+          <!-- Accommodation (fill in when available):
+          <h3>Accommodation</h3>
+          <p>We have secured special prices for HDMS 2027 attendees at [HOTEL_NAME] from [START_DATE] to [END_DATE_PLUS], 2027, using booking code <b>[BOOKING_CODE]</b>.</p>
+          -->
+        </section>
 
-      <u><b>Notification of acceptance:</b> Friday, May 14, 2027</u><br />
+        <section class="block" id="social">
+          <p class="kicker">Participant Information</p>
+          <h2>Social Event</h2>
+          <p>
+            The HDMS Symposium Dinner will be held at
+            <a href="https://www.troupiswinery.gr/" target="_blank" rel="noopener">Troupis Winery</a>,
+            in Milia, Mantineia, Arcadia
+            (<a href="https://maps.app.goo.gl/FUBMF89y2grHcdQJA" target="_blank" rel="noopener">map</a>).
+          </p>
+          <iframe
+            class="map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3161.99162830757!2d22.38857647636855!3d37.57881482342315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x136010fa3a4ed0fd%3A0x380bb3dd14b7deb3!2sTroupis%20Winery!5e0!3m2!1sen!2sgr!4v1795791561753!5m2!1sen!2sgr"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map: HDMS dinner venue"
+          ></iframe>
+          <p><b>Date:</b> Thursday, 1 July 2027 &nbsp;·&nbsp; <b>Time:</b> 19:00</p>
+          <p>
+            <b>Transportation:</b> A shuttle bus will be provided between the conference venue and the winery,
+            with a short stop at
+            <a href="https://maps.app.goo.gl/HnqwLipaGipUfkc26" target="_blank" rel="noopener">Agia Foteini Church</a>
+            on the way to the dinner. Please indicate in the registration form whether you require transportation.
+          </p>
+          <div class="callout">
+            <b>Important:</b> Please remember to bring your conference badge. It also serves as a voucher for
+            one complimentary bottle of wine per two attendees. As the winery is located in the countryside,
+            we recommend bringing a light jacket, as it may get chilly in the evening.
+          </div>
+        </section>
 
-      <u><b>Greek title and abstract due:</b> Friday, May 28, 2027</u><br />
-
-      <u><b>Symposium:</b> July 1-2, 2027</u><br />
-    </section>
-
-  <!-- <section id="keynotes" class="wrapper special" style="background-color: #015cab; margin: auto; padding: 32px; text-align: center; margin-top: 100px !important;">
-        <h2 class="font_stroke">KEYNOTE SPEAKERS</h2>
-    </section>
-
-    <section class="wrapper special" style="margin: auto; padding: 32px; text-align: center;">
-        <div class="inner">
-        <div class="row" style="display: flex; justify-content: center; align-items: flex-start; gap: 32px; flex-wrap: wrap;">
-                <div class="6u 12u$(medium) align-center" style="flex: 1; min-width: 300px; max-width: 600px;">
-                    <img src="/[SITE_PATH]/images/[KEYNOTE_1_PHOTO].png" style="border-radius: 50%; width: 200px; height: 200px; object-fit: cover; margin-bottom: 20px;">
-                    <h3>[KEYNOTE_SPEAKER_1_NAME]</h3>
-                    <p><strong>[KEYNOTE_SPEAKER_1_AFFILIATION], [COUNTRY]</strong></p>
-                    
-                    <div style="text-align: left; margin-top: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
-                        <p><strong>Title:</strong> [KEYNOTE_1_TITLE]</p>
-                        
-                        <p><strong>Abstract:</strong><br>
-                        [KEYNOTE_1_ABSTRACT]</p>
-                        
-                        <p><strong>Short Bio:</strong><br>
-                        [KEYNOTE_SPEAKER_1_NAME] is [KEYNOTE_1_POSITION] at [KEYNOTE_SPEAKER_1_AFFILIATION]. [KEYNOTE_1_BIO_DETAILS]</p>
-                    </div>
-                </div>
-                <div class="6u 12u$(medium) align-center" style="flex: 1; min-width: 300px; max-width: 600px;">
-                    <img src="/[SITE_PATH]/images/[KEYNOTE_2_PHOTO].png" style="border-radius: 50%; width: 200px; height: 200px; object-fit: cover; margin-bottom: 20px;">
-                    <h3>[KEYNOTE_SPEAKER_2_NAME]</h3>
-                    <p><strong>[KEYNOTE_SPEAKER_2_AFFILIATION], [COUNTRY]</strong></p>
-                    
-                    <div style="text-align: left; margin-top: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
-                        <p><strong>Title:</strong> [KEYNOTE_2_TITLE]</p>
-                        
-                        <p><strong>Abstract:</strong><br>
-                        [KEYNOTE_2_ABSTRACT]</p>
-                        
-                        <p><strong>Short Bio:</strong><br>
-                        [KEYNOTE_SPEAKER_2_NAME] is [KEYNOTE_2_POSITION] at [KEYNOTE_SPEAKER_2_AFFILIATION]. [KEYNOTE_2_BIO_DETAILS]</p>                    </div>
-                </div>                
-            </div>
         </div>
-    </section> -->
 
-    <section id="committee" class="wrapper special">
-      <div
-        id="comm"
-        style="background-color: #015cab; padding: 24px; margin: auto"
-      >
-        <h2 class="font_stroke">ORGANIZING COMMITTEE</h2>
-      </div>
-      <div class="inner">
-        <header class="align-center" style="margin-bottom: 0px !important">
-          <br /><br />
-          <h3>General Co-Chairs:</h3>
+        <div class="band">
 
-          [GENERAL_CHAIR_1_NAME] ([GENERAL_CHAIR_1_AFFILIATION], [COUNTRY])
-          <br />
-          [GENERAL_CHAIR_2_NAME] ([GENERAL_CHAIR_2_AFFILIATION], [COUNTRY])
+        <!-- ======================= ORGANIZATION ======================= -->
+        <section class="block" id="organization">
+          <p class="kicker">General Information</p>
+          <h2>Organizing Committee</h2>
 
-          <div style="position: relative; margin: auto">
-            <img id="img_curve" src="images/Curve.png" />
-          </div>
-          <br />
+          <table class="committee">
+            <tbody>
+              <tr>
+                <th>General Co-Chairs</th>
+                <td>
+                  <div>Paraskevi Raftopoulou <span class="aff">University of the Peloponnese, Greece</span></div>
+                  <div>Christos Tryfonopoulos <span class="aff">University of the Peloponnese, Greece</span></div>
+                </td>
+              </tr>
+              <tr>
+                <th>Program Co-Chairs</th>
+                <td>
+                  <div>Zoi Kaoudi <span class="aff">IT University of Copenhagen, Denmark</span></div>
+                  <div>Spiros Skiadopoulos <span class="aff">University of the Peloponnese, Greece</span></div>
+                </td>
+              </tr>
+              <tr>
+                <th>Sponsorships Chair</th>
+                <td>
+                  <div>[SPONSORSHIP_CHAIR_NAME] <span class="aff">[SPONSORSHIP_CHAIR_AFFILIATION], [COUNTRY]</span></div>
+                </td>
+              </tr>
+              <tr>
+                <th>Session Chairs</th>
+                <td>
+                  <div>[SESSION_CHAIR_1_NAME] <span class="aff">[SESSION_CHAIR_1_AFFILIATION], [COUNTRY]</span></div>
+                  <div>[SESSION_CHAIR_2_NAME] <span class="aff">[SESSION_CHAIR_2_AFFILIATION], [COUNTRY]</span></div>
+                </td>
+              </tr>
+              <tr>
+                <th>Web Chair</th>
+                <td>
+                  <div>Konstantinos Mparmparousis <span class="aff">Athena Research Center, Greece</span></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
 
-          <h3>Program Co-Chairs:</h3>
-          [PROGRAM_CHAIR_1_NAME] ([PROGRAM_CHAIR_1_AFFILIATION], [COUNTRY])
-          <br />
+        <section class="block" id="pc">
+          <p class="kicker">General Information</p>
+          <h2>Technical Program Committee</h2>
+          <!-- One row per PC member: name | institution -->
+          <table class="pc-table">
+            <tbody>
+              <tr><td>[FIRST_NAME_1] [LAST_NAME_1]</td><td>[INSTITUTION_1]</td></tr>
+              <tr><td>[FIRST_NAME_2] [LAST_NAME_2]</td><td>[INSTITUTION_2]</td></tr>
+              <tr><td>[FIRST_NAME_3] [LAST_NAME_3]</td><td>[INSTITUTION_3]</td></tr>
+            </tbody>
+          </table>
+        </section>
 
-          [PROGRAM_CHAIR_2_NAME] ([PROGRAM_CHAIR_2_AFFILIATION], [COUNTRY])
-
-          <div style="position: relative; margin: auto">
-            <img id="img_curve" src="images/Curve.png" />
-          </div>
-          <br />
-
-          <h3>Sponsorships Chair:</h3>
-
-          [SPONSORSHIP_CHAIR_NAME] ([SPONSORSHIP_CHAIR_AFFILIATION], [COUNTRY])
-          <br />
-
-          <div style="position: relative; margin: auto">
-            <img id="img_curve" src="images/Curve.png" />
-          </div>
-          <br />
-
-          <h3>Session Chairs:</h3>
-          [SESSION_CHAIR_1_NAME] ([SESSION_CHAIR_1_AFFILIATION], [COUNTRY])
-          <br />
-          [SESSION_CHAIR_2_NAME] ([SESSION_CHAIR_2_AFFILIATION], [COUNTRY])
-          <br />
-          <!-- [SESSION_CHAIR_3_NAME] ([SESSION_CHAIR_3_AFFILIATION], [COUNTRY])
-          <br />
-          [SESSION_CHAIR_4_NAME] ([SESSION_CHAIR_4_AFFILIATION], [COUNTRY])
-          <br />
-          [SESSION_CHAIR_5_NAME] ([SESSION_CHAIR_5_AFFILIATION], [COUNTRY])
-          <br />
-          [SESSION_CHAIR_6_NAME] ([SESSION_CHAIR_6_AFFILIATION], [COUNTRY]) -->
-
-          <div style="position: relative; margin: auto">
-            <img id="img_curve" src="images/Curve.png" />
-          </div>
-          <br />
-
-          <h3>Web Chair:</h3>
-          [WEB_CHAIR_NAME] ([WEB_CHAIR_AFFILIATION], [COUNTRY])
-          <div style="position: relative; margin: auto">
-            <img id="img_curve" src="images/Curve.png" />
-          </div>
-        </header>
-      </div>
-    </section>
-    <!-- <section id="dbhellas">
-      <div
-        id="comm"
-        style="background-color: #015cab; padding: 24px; margin: auto"
-      >
-        <h2 class="font_stroke align-center">[MAILING_LIST_NAME]</h2>
-      </div>
-      <div
-        class="inner align-center"
-        style="margin-top: 10vh; margin-bottom: 10vh"
-      >
-        <p>
-          <b>[MAILING_LIST_NAME]</b> is a mailing list for the members of the Greek
-          database community.
-        </p>
-
-        <p>
-          To subscribe to [MAILING_LIST_NAME] you need to send a message to
-          [MAILING_LIST_REQUEST_EMAIL].
-        </p>
-        <p>
-          To post a message, send an email to [MAILING_LIST_EMAIL] with the message
-          as the body of the email.
-        </p>
-      </div>
-    </section> -->
-
-    <section
-      id="tpc"
-      class="wrapper special style1"
-      style="background-color: #015cab; padding: 24px"
-    >
-      <h2 class="font_stroke">TECHNICAL PROGRAM COMMITTEE</h2>
-    </section>
-
-    <div class="inner" style="padding: 48px">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12 text-center align-self-center">
-            <table style="margin: auto; text-align: left; font-size: 16px">
-              <tr>
-                <td>[FIRST_NAME_1]</td>
-                <td>[LAST_NAME_1]</td>
-                <td>[INSTITUTION_1]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_2]</td>
-                <td>[LAST_NAME_2]</td>
-                <td>[INSTITUTION_2]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_3]</td>
-                <td>[LAST_NAME_3]</td>
-                <td>[INSTITUTION_3]</td>
-              </tr>
-              <!-- <tr>
-                <td>[FIRST_NAME_4]</td>
-                <td>[LAST_NAME_4]</td>
-                <td>[INSTITUTION_4]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_5]</td>
-                <td>[LAST_NAME_5]</td>
-                <td>[INSTITUTION_5]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_6]</td>
-                <td>[LAST_NAME_6]</td>
-                <td>[INSTITUTION_6]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_7]</td>
-                <td>[LAST_NAME_7]</td>
-                <td>[INSTITUTION_7]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_8]</td>
-                <td>[LAST_NAME_8]</td>
-                <td>[INSTITUTION_8]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_9]</td>
-                <td>[LAST_NAME_9]</td>
-                <td>[INSTITUTION_9]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_10]</td>
-                <td>[LAST_NAME_10]</td>
-                <td>[INSTITUTION_10]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_11]</td>
-                <td>[LAST_NAME_11]</td>
-                <td>[INSTITUTION_11]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_12]</td>
-                <td>[LAST_NAME_12]</td>
-                <td>[INSTITUTION_12]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_13]</td>
-                <td>[LAST_NAME_13]</td>
-                <td>[INSTITUTION_13]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_14]</td>
-                <td>[LAST_NAME_14]</td>
-                <td>[INSTITUTION_14]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_15]</td>
-                <td>[LAST_NAME_15]</td>
-                <td>[INSTITUTION_15]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_16]</td>
-                <td>[LAST_NAME_16]</td>
-                <td>[INSTITUTION_16]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_17]</td>
-                <td>[LAST_NAME_17]</td>
-                <td>[INSTITUTION_17]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_18]</td>
-                <td>[LAST_NAME_18]</td>
-                <td>[INSTITUTION_18]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_19]</td>
-                <td>[LAST_NAME_19]</td>
-                <td>[INSTITUTION_19]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_20]</td>
-                <td>[LAST_NAME_20]</td>
-                <td>[INSTITUTION_20]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_21]</td>
-                <td>[LAST_NAME_21]</td>
-                <td>[INSTITUTION_21]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_22]</td>
-                <td>[LAST_NAME_22]</td>
-                <td>[INSTITUTION_22]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_23]</td>
-                <td>[LAST_NAME_23]</td>
-                <td>[INSTITUTION_23]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_24]</td>
-                <td>[LAST_NAME_24]</td>
-                <td>[INSTITUTION_24]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_25]</td>
-                <td>[LAST_NAME_25]</td>
-                <td>[INSTITUTION_25]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_26]</td>
-                <td>[LAST_NAME_26]</td>
-                <td>[INSTITUTION_26]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_27]</td>
-                <td>[LAST_NAME_27]</td>
-                <td>[INSTITUTION_27]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_28]</td>
-                <td>[LAST_NAME_28]</td>
-                <td>[INSTITUTION_28]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_29]</td>
-                <td>[LAST_NAME_29]</td>
-                <td>[INSTITUTION_29]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_30]</td>
-                <td>[LAST_NAME_30]</td>
-                <td>[INSTITUTION_30]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_31]</td>
-                <td>[LAST_NAME_31]</td>
-                <td>[INSTITUTION_31]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_32]</td>
-                <td>[LAST_NAME_32]</td>
-                <td>[INSTITUTION_32]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_33]</td>
-                <td>[LAST_NAME_33]</td>
-                <td>[INSTITUTION_33]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_34]</td>
-                <td>[LAST_NAME_34]</td>
-                <td>[INSTITUTION_34]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_35]</td>
-                <td>[LAST_NAME_35]</td>
-                <td>[INSTITUTION_35]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_36]</td>
-                <td>[LAST_NAME_36]</td>
-                <td>[INSTITUTION_36]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_37]</td>
-                <td>[LAST_NAME_37]</td>
-                <td>[INSTITUTION_37]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_38]</td>
-                <td>[LAST_NAME_38]</td>
-                <td>[INSTITUTION_38]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_39]</td>
-                <td>[LAST_NAME_39]</td>
-                <td>[INSTITUTION_39]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_40]</td>
-                <td>[LAST_NAME_40]</td>
-                <td>[INSTITUTION_40]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_41]</td>
-                <td>[LAST_NAME_41]</td>
-                <td>[INSTITUTION_41]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_42]</td>
-                <td>[LAST_NAME_42]</td>
-                <td>[INSTITUTION_42]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_43]</td>
-                <td>[LAST_NAME_43]</td>
-                <td>[INSTITUTION_43]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_44]</td>
-                <td>[LAST_NAME_44]</td>
-                <td>[INSTITUTION_44]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_45]</td>
-                <td>[LAST_NAME_45]</td>
-                <td>[INSTITUTION_45]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_46]</td>
-                <td>[LAST_NAME_46]</td>
-                <td>[INSTITUTION_46]</td>
-              </tr>
-              <tr>
-                <td>[FIRST_NAME_47]</td>
-                <td>[LAST_NAME_47]</td>
-                <td>[INSTITUTION_47]</td>
-              </tr> -->
-            </table>
-          </div>
         </div>
-      </div>
+
+        <div class="band">
+
+        <!-- ======================= SPONSORSHIP ======================= -->
+        <section class="block" id="sponsors">
+          <p class="kicker">Sponsorship</p>
+          <h2>Sponsors &amp; Organizers</h2>
+
+          <div class="role">Dinner Sponsor</div>
+          <!-- <div class="logos"><a href="#" target="_blank"><img src="images/IBm_PT_black.png" alt="IBM" /></a></div> -->
+
+          <div class="role">Gold Sponsor</div>
+          <!-- <div class="logos"><a href="#" target="_blank"><img src="images/COSMOTE_LOGO_RGB_HOR_SML.png" alt="COSMOTE" /></a></div> -->
+
+          <div class="role">Silver Sponsors</div>
+          <div class="logos">
+            <!-- <a href="#" target="_blank"><img src="images/DeloitteNewLogo.jpg" alt="Deloitte" /></a> -->
+            <!-- <a href="#" target="_blank"><img src="images/Big_Logo-Advance_Services.png" alt="Advance Services" /></a> -->
+          </div>
+
+          <div class="role">Organized by</div>
+          <div class="logos">
+            <a href="http://www.uop.gr/" target="_blank"><img src="images/logo-uop-black-red-v1.png" alt="University of the Peloponnese" /></a>
+            <a href="https://acmsigmod.gr/" target="_blank"><img src="images/hellenic-acm-sigmod.JPG" alt="Hellenic ACM SIGMOD" /></a>
+          </div>
+        </section>
+        </div>
+      </main>
+
+      <!-- ======================= SIDEBAR ======================= -->
+      <aside>
+        <div class="side-card">
+          <h4>Key dates</h4>
+          <div class="small">All deadlines are 11:59 pm AoE.</div>
+          <dl>
+            <dt>Submission deadline (all tracks)</dt>
+            <dd>Friday, April 23, 2027</dd>
+            <dt>Notification of acceptance</dt>
+            <dd>Friday, May 14, 2027</dd>
+            <dt>Greek title and abstract due</dt>
+            <dd>Friday, May 28, 2027</dd>
+            <dt>Symposium</dt>
+            <dd>July 1-2, 2027</dd>
+          </dl>
+          <a class="btn" href="#guidelines">Submission Guidelines</a>
+        </div>
+      </aside>
     </div>
 
-    <section
-      id="social_event"
-      class="wrapper special style1"
-      style="background-color: #015cab; padding: 24px"
-    >
-      <h2 class="font_stroke">SOCIAL EVENT</h2>
-    </section>
-
-    <div class="inner">
-      <br /><br />
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12 text-center align-self-center">
-            <p>
-              The HDMS dinner will take place at <a
-                href="#"
-                target="_blank"
-                >[DINNER_VENUE_NAME]</a>, located in [DINNER_NEIGHBORHOOD] (<a
-                  href="#"
-                  target="_blank"
-                  >map</a
-                >).
-            </p>
-            <iframe src="https://www.google.com/maps/embed?pb=[DINNER_MAP_EMBED_PARAMS]" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>            
-            <p>
-              <br /><b><u>Do not forget your badge for your entrance! It also includes a voucher for 1 free drink.</u></b><br />
-            </p>            
-            <p>
-              Date: [DINNER_DATE] <br />
-              Time: [DINNER_TIME]<br />
-            </p>
-          </div>
+    <!-- ======================= FOOTER ======================= -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <b style="color: #fff">HDMS 2027</b> · 21st Hellenic Data Management Symposium ·
+          Tripoli, Greece · July 1-2, 2027
         </div>
-      </div>
-    </div>
-    <section
-      id="sponsors"
-      class="wrapper special style1"
-      style="background-color: #015cab; padding: 24px"
-    >
-      <h2 class="font_stroke">ORGANIZERS</h2>
-    </section>
-    <section id="sponsors_c" class="wrapper special">
-      <!-- DINNER SPONSOR TIER -->
-      <table class="table_sponsors">
-          <tr style="background-color: white; border: none; height: 10%">
-            <td
-              rowspan="3"
-              style="
-                border-right: 2px solid #015cab;
-                color: #800020; /* Dinner theme color (Burgundy) */
-                text-align: center;
-                padding: 0;
-                width: 50%;
-                vertical-align: middle;
-                left: 10%;
-                font-size: 24px;
-                font-weight: bold;
-              "
-            >
-              Dinner Sponsor
-            </td>
-            <td style="margin-right: 5px">
-              <div class="12u 12u$(medium)">
-                <a href="#" target="_blank">
-                  <img
-                    src="images/IBm_PT_black.png"
-                    alt="[DINNER_SPONSOR_NAME]"
-                    width="200%"
-                    style="padding: 0; max-width: 200%; margin-left: 10%"
-                    visibility: hidden
-                /></a>
-              </div>
-            </td>            
-          </tr>
-      </table>
-
-      <br />
-      <br />
-
-      <table class="table_sponsors">
-          <tr style="background-color: white; border: none; height: 10%">
-            <td
-              rowspan="3"
-              style="
-                border-right: 2px solid #015cab;
-                color: #D4AF37;
-                text-align: center;
-                padding: 0;
-                width: 50%;
-                vertical-align: middle;
-                left: 10%;
-                font-size: 24px;
-                font-weight: bold;
-              "
-            >
-              Gold Sponsor
-            </td>
-            <td style="margin-right: 5px">
-              <div class="12u 12u$(medium)">
-                <a href="#" target="_blank">
-                  <img
-                    src="images/COSMOTE_LOGO_RGB_HOR_SML.png"
-                    alt="[GOLD_SPONSOR_NAME]"
-                    width="200%"
-                    style="padding: 0; max-width: 200%; margin-left: 10%"
-                    visibility: hidden
-                /></a>
-              </div>
-            </td>            
-          </tr>
-      </table>
-      
-      <br />
-      <br />
-      
-      <!-- SILVER SPONSOR TIER -->
-      <table class="table_sponsors">
-          <tr style="background-color: white; border: none; height: 10%">
-            <td
-              rowspan="3"
-              style="
-                border-right: 2px solid #015cab;
-                color: #A0A0A0;
-                text-align: center;
-                padding: 0;
-                width: 50%;
-                vertical-align: middle;
-                left: 10%;
-                font-size: 24px;
-                font-weight: bold;
-              "
-            >
-              Silver Sponsors
-            </td>
-            <td style="margin-right: 5px">
-              <div class="12u 12u$(medium)">
-                <a href="#" target="_blank">
-                  <img
-                    src="images/DeloitteNewLogo.jpg"
-                    alt="[SILVER_SPONSOR_1_NAME]"
-                    width="200%"
-                    style="padding: 0; max-width: 180%; margin-left: 10%"
-                    visibility: hidden
-                /></a>
-              </div>
-            </td>            
-          </tr>
-      </table>
-
-      <!-- SILVER SPONSOR TIER -->
-      <table class="table_sponsors">
-          <tr style="background-color: white; border: none; height: 10%">
-            <td
-              rowspan="3"
-              style="
-                border-right: 2px solid #015cab;
-                color: #A0A0A0;
-                text-align: center;
-                padding: 0;
-                width: 50%;
-                vertical-align: middle;
-                left: 10%;
-                font-size: 24px;
-                font-weight: bold;
-                visibility: hidden;
-              "
-            >
-              Silver Sponsor
-            </td>
-            <td style="margin-right: 5px">
-              <div class="12u 12u$(medium)">
-                <a href="#" target="_blank">
-                  <img
-                    src="images/Big_Logo-Advance_Services.png"
-                    alt="[SILVER_SPONSOR_2_NAME]"
-                    width="200%"
-                    style="padding: 0; max-width: 200%; margin-left: 10%"
-                    visibility: hidden
-                /></a>
-              </div>
-            </td>            
-          </tr>
-      </table>      
-
-      <br />
-      <br />
-      <br />
-      <table class="table_sponsors">
-          <tr style="background-color: white; border: none; height: 10%">
-            <td
-              rowspan="3"
-              style="
-                border-right: 2px solid #015cab;
-                color: #015cab;
-                text-align: center;
-                padding: 0;
-                width: 50%;
-                vertical-align: middle;
-                left: 10%;
-                font-size: 24px;
-              "
-            >
-              Organized by
-            </td>
-            <td style="margin-right: 5px">
-              <div class="12u 12u$(medium)">
-                <a href="#" target="_blank">
-                  <img
-                    src="images/logo-uop-black-red-v1.png"
-                    alt="University of the Peloponnese"
-                    width="100%"
-                    style="padding: 0; margin-left: 10%"
-                /></a>
-              </div>
-            </td>            
-
-          </tr>
-          <tr style="background-color: white; border: none; height: 10%">
-            <td>
-              <div class="12u 12u$(medium)" style="text-align: center">
-                <a href="#" target="_blank">
-                  <img
-                    src="images/hellenic-acm-sigmod.JPG"
-                    alt="Hellenic ACM SIGMOD"
-                    style="padding: 0; width: 85%"
-                  />
-                </a>
-              </div>
-            </td>
-          </tr>
-      </table>
-      <br />
-    </section>
-    <section id="dates" class="wrapper style1 special" style="padding: 24px">
-      <h2 class="font_stroke">#HDMS2027</h2>
-
-      <b>Follow HDMS on Twitter to learn more about data management in Greece</b
-      ><br />
-      <a
-        href="#"
-        class="icon fa-twitter fa-3x"
-        style="text-decoration: none; color: white"
-        target="_blank"
-      ></a>
-    </section>
-
-    <footer id="footer">
-      <div class="inner">
-        <div class="flex">
-          <div class="copyright" style="width: 100%; text-align: center">
-            Copyright © 2027:
-            <a
-              href="https://acmsigmod.gr/"
-              style="text-decoration: underline"
-              target="_blank"
-              >Hellenic ACM SIGMOD Chapter</a
-            >
-          </div>
+        <div>
+          #HDMS2027 · <a href="#" target="_blank">Follow HDMS on Twitter</a> · Copyright © 2027:
+          <a href="https://acmsigmod.gr/" target="_blank">Hellenic ACM SIGMOD Chapter</a>
         </div>
       </div>
     </footer>
-    <span onclick="topFunction()" id="top_button" title="Go to top"
-      ><img
-        src="images/up-arrow.png"
-        width="50px;"
-        onmouseover="hover(this);"
-        onmouseout="unhover(this);"
-    /></span>
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/skel.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/scroll_to_top.js"></script>
+    <button id="top_button" title="Go to top" aria-label="Go to top">
+      <img src="images/up-arrow.png" width="50" alt="" />
+    </button>
+
+    <script>
+      // Dropdowns: click to toggle (needed for touch and mobile), close on outside click.
+      document.querySelectorAll(".menu > li > button").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var li = btn.parentElement;
+          var wasOpen = li.classList.contains("open");
+          document.querySelectorAll(".menu > li.open").forEach(function (o) {
+            o.classList.remove("open");
+          });
+          if (!wasOpen) li.classList.add("open");
+        });
+      });
+      document.addEventListener("click", function () {
+        document.querySelectorAll(".menu > li.open").forEach(function (o) {
+          o.classList.remove("open");
+        });
+      });
+      // Track tabs
+      function showTrack(id, scroll) {
+        var panel = document.getElementById(id);
+        if (!panel || !panel.classList.contains("panel")) return false;
+        document.querySelectorAll(".panel").forEach(function (p) {
+          p.classList.toggle("active", p === panel);
+        });
+        document.querySelectorAll(".tab").forEach(function (t) {
+          var on = t.getAttribute("aria-controls") === id;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (scroll) document.querySelector(".tabs").scrollIntoView();
+        return true;
+      }
+      document.querySelectorAll(".tab").forEach(function (t) {
+        t.addEventListener("click", function () {
+          showTrack(t.getAttribute("aria-controls"), false);
+        });
+      });
+      function fromHash() {
+        showTrack(location.hash.slice(1), true);
+      }
+      window.addEventListener("hashchange", fromHash);
+      fromHash();
+
+      // Back to top
+      var topBtn = document.getElementById("top_button");
+      window.addEventListener("scroll", function () {
+        topBtn.classList.toggle("show", window.scrollY > 300);
+      });
+      topBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Mobile menu
+      var burger = document.querySelector(".burger");
+      var menu = document.querySelector(".menu");
+      burger.addEventListener("click", function () {
+        var show = menu.classList.toggle("show");
+        burger.setAttribute("aria-expanded", show ? "true" : "false");
+      });
+      menu.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          menu.classList.remove("show");
+          burger.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
   </body>
 </html>
-
-<script>
-  $("#myModal").on("shown.bs.modal", function () {
-    $("#myInput").trigger("focus");
-  });
-</script>
