@@ -737,3 +737,28 @@ img, iframe, video { max-width: 100%; }
 .logos a { max-width: 100%; }
 .committee td, .pc-table td { overflow-wrap: anywhere; }
 
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.gallery figure {
+  margin: 0;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;      /* crops to a uniform size if the photos differ */
+  border-radius: 10px;
+}
+.gallery figcaption {
+  margin-top: .4rem;
+  font-size: .85rem;
+  opacity: .7;
+}
+@media (max-width: 600px) {
+  .gallery { grid-template-columns: 1fr; }
+}
