@@ -759,6 +759,9 @@ img, iframe, video { max-width: 100%; }
   font-size: .85rem;
   opacity: .7;
 }
+.gallery-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
 @media (max-width: 600px) {
   .gallery { grid-template-columns: 1fr; }
 }
