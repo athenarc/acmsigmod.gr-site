@@ -210,9 +210,9 @@ width: 100%;
 }
 .hero img.banner {
 height: auto;
-max-height: 62vh;
+max-height: 40vh;
 object-fit: cover;
-object-position: center top;
+object-position: center 42%;
 }
 .hero-strip {
 background: var(--blue-dark);
@@ -221,7 +221,7 @@ color: #fff;
 .hero-strip-inner {
 max-width: 1600px;
 margin: 0 auto;
-padding: 22px 24px;
+padding: 14px 24px;
 display: flex;
 flex-wrap: wrap;
 align-items: center;
@@ -725,7 +725,8 @@ aside {
     width: 130px;
 }
 .hero img.banner {
-    max-height: 52vh;
+    max-height: 36vh;
+    object-position: center 20%;
 }
 h2 { font-size: 24px; }
 .panel { padding: 4px 16px 12px; }
