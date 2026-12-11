@@ -38,6 +38,10 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+      # GitHub sometimes takes a few seconds to list a freshly uploaded artifact;
+      # without this pause deploy-pages can find 0 artifacts and fail.
+      - name: Wait for artifact to be registered
+        run: sleep 30
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
